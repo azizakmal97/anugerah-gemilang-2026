@@ -495,3 +495,23 @@ Repo made PUBLIC on 27 Nov (owner yes): private Pages stopped when GitHub billin
 Owed: weekly Security Scan red since 23 Nov. Gitleaks flags `IC_STORE_KEY = "anugerah2026-ic"` in
 remembered-ic.js, a localStorage key name, not a secret. The fix (an allowlist entry in `.gitleaks.toml`
 for `anugerah2026-(ic|nama)` in remembered-ic.js) waits for the owner's yes.
+(Done 28 Nov: Security Scan green again, run 46072469418.)
+
+## Resume note (2026-12-03, /close)
+
+Nothing in flight. Shipped outside a phase, both live:
+- Tentatif: "Anugerah Klinik Terbaik (5 kategori)" became "(7 kategori)" in `index.html:181` (c594f0f).
+  The committee changed the count (owner, 3 Dec). Checked the whole repo (`kategori`, "Klinik Terbaik",
+  `print/`, `specs/`, the forms): no other line carries that number. Live check: page shows 7, "(5 kategori)" gone.
+- `origin` switched from SSH to https (`https://github.com/azizakmal97/anugerah-gemilang-2026.git`,
+  owner-approved), because `git push` from Claude's shell failed with `Permission denied (publickey)`:
+  no ssh-agent in that shell (`SSH_AUTH_SOCK` empty) and no `Host github.com` block in `~/.ssh/config`.
+  The credential now comes from `gh auth setup-git` (`credential.https://github.com.helper`). Verified:
+  `git fetch origin` and `git push origin main` both work; remote at b67bb36.
+
+Next session: the comment at `index.html:155` still says the tentatif is the AJK Protokol document received
+17 Nov, and the category count now differs from that document on the owner's word. Leave it unless the owner asks.
+
+Memory added: `owner-asks-how-not-do-it.md` (owner rule, 3 Dec), `push-blocked-ssh-in-claude-shell.md`,
+`gate-exit-1-on-soft-warn.md` (`scripts/check-file-sizes.mjs` exits 1 on soft warns; only exit 2 / 🛑 HARD
+FAIL is a real breach, and CI accepts exit 1).
