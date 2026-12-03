@@ -15,5 +15,5 @@ for what is worth capturing and what is not.
 ## Lessons
 
 - [Owner asks how, not do it](owner-asks-how-not-do-it.md) — "how do I change X" means give the editor steps and stop, never edit/commit for them.
-- [Push blocked in Claude's shell](push-blocked-ssh-in-claude-shell.md) — `git push` here fails on publickey; a local commit is not a deploy, check `git status -sb`.
+- [Push blocked in Claude's shell](push-blocked-ssh-in-claude-shell.md) — SSH push fails here; origin now https with gh auth (2026-12-03), so plain `git push origin main` works.
 - [Gate exits 1 on soft warn](gate-exit-1-on-soft-warn.md) — check-file-sizes.mjs exit 1 is normal; only exit 2 / 🛑 HARD FAIL is a real breach.

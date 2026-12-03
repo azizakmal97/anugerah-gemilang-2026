@@ -1,6 +1,6 @@
 ---
 name: push-blocked-ssh-in-claude-shell
-description: git push from Claude's shell here fails on publickey (no ssh-agent); fix is gh auth over https, verified 2026-12-03
+description: SSH push fails from Claude's shell here (no ssh-agent); fixed 2026-12-03 by pointing origin at https with gh auth
 metadata:
   type: project
 ---
@@ -24,9 +24,19 @@ git push https://github.com/azizakmal97/anugerah-gemilang-2026.git main
 ```
 
 `gh auth status` shows azizakmal97 logged in with `repo` and `workflow` scopes over https, so
-the push needs no SSH key. Origin is left as SSH so the owner's VS Code keeps working.
+the push needs no SSH key. `origin` was then switched to https for good, owner-approved
+2026-12-03:
 
-**How to apply next time:** commit as normal, then push with the https URL above and verify the
-remote sha (`gh api repos/azizakmal97/anugerah-gemilang-2026/commits/main --jq .sha`). The
-auto-push hook still fails on SSH, so a commit is not a deploy until this push lands. Never
-report the site as updated on a local-only commit.
+```bash
+git remote set-url origin https://github.com/azizakmal97/anugerah-gemilang-2026.git
+```
+
+Verified with `git fetch origin` (silent, success) and `git push origin main` ("Everything
+up-to-date"). The credential comes from `credential.https://github.com.helper`, which
+`gh auth setup-git` wrote into the global config.
+
+**How to apply next time:** plain `git push origin main` works from this shell now. After any
+push, confirm it landed (`git status -sb` shows no `ahead N`, or
+`gh api repos/azizakmal97/anugerah-gemilang-2026/commits/main --jq .sha`). If a push ever fails
+on publickey again, the remote was changed back to SSH: push the https URL directly instead of
+re-debugging. A commit is not a deploy until the push lands.
