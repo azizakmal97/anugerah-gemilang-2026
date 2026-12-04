@@ -7,7 +7,7 @@ const SETTINGS = {
   // All times are Malaysia time (UTC+8), written as UTC instants.
   attendanceOpensAt: Date.UTC(2026, 11, 5, 4, 0),  // 5 Dec 2026, 12.00 pm
   eventStartsAt: Date.UTC(2026, 11, 5, 6, 0),      // 5 Dec 2026, 2.00 pm
-  feedbackOpensAt: Date.UTC(2026, 11, 5, 8, 0),    // 5 Dec 2026, 4.00 pm: feedback joins attendance (owner 2026-11-21)
+  feedbackOpensAt: Date.UTC(2026, 11, 5, 6, 0),    // 5 Dec 2026, 2.00 pm: feedback joins attendance, so guests who leave early still get a sijil (owner 2026-12-04, was 4.00 pm)
   attendanceClosesAt: Date.UTC(2026, 11, 5, 10, 0), // 5 Dec 2026, 6.00 pm
   // Best Dress vote (vote.js): the vote form's "Send" link and the name-search web app URL
   // (scripts/best-dress.gs). Voting opens and closes with attendance (owner 2026-11-17: 6.00 pm, not 5.30).
@@ -57,7 +57,7 @@ function pickVoteState(modeName, now) {
   return now < SETTINGS.voteClosesAt ? "open" : "closed";
 }
 
-// From 4.00 pm the feedback form sits under attendance and the vote, so one QR covers all three.
+// From 2.00 pm the feedback form sits under attendance and the vote, so one QR covers all three.
 // After 6.00 pm feedback becomes the main card, so this one goes away. A preview before the day
 // (?mod=hadir) shows it too, the same way it shows the vote open.
 function pickEarlyFeedbackState(modeName, now) {
@@ -114,7 +114,7 @@ function setCountdownDigit(id, value) {
   digit.classList.add("tick");
 }
 
-// Re-check every 30 s so an open phone flips mode at 12.00, 4.00 and 6.00 pm without a reload.
+// Re-check every 30 s so an open phone flips mode at 12.00, 2.00 and 6.00 pm without a reload.
 let currentMode = null; // with the early-attendance flag, so the 12.00 pm note goes without a reload
 let currentVoteState = null;
 let currentEarlyFeedbackState = null;

@@ -121,10 +121,10 @@ test("the page draws the vote card once on load", () => {
   assert.equal(voteCalls.length, 1);
 });
 
-test("feedback joins attendance and the vote from 4.00 pm, then moves to the main card at 6.00 pm", () => {
+test("feedback joins attendance and the vote from 2.00 pm, then moves to the main card at 6.00 pm", () => {
   const { app } = loadApp();
-  assert.equal(app.pickEarlyFeedbackState("hadir", myt(15, 59)), "hidden");
-  assert.equal(app.pickEarlyFeedbackState("hadir", myt(16)), "open");
+  assert.equal(app.pickEarlyFeedbackState("hadir", myt(13, 59)), "hidden");
+  assert.equal(app.pickEarlyFeedbackState("hadir", myt(14)), "open");
   assert.equal(app.pickEarlyFeedbackState("hadir", myt(17, 59)), "open");
   assert.equal(app.pickEarlyFeedbackState("selepas", myt(18)), "hidden");
   assert.equal(app.pickEarlyFeedbackState("sebelum", myt(11, 59)), "hidden");
