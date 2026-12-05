@@ -310,6 +310,12 @@ function clearAllTestData() {
   });
 
   clearSijilRecords();
+  // The two log tabs hold test rows too (owner 2026-12-05: "fresh start" before the event).
+  [SENT_TAB, NOT_LISTED_TAB].forEach(function (name) {
+    var sheet = committeeSpreadsheet().getSheetByName(name);
+    var rowCount = sheet ? clearRowsBelowHeader(sheet) : 0;
+    Logger.log('Tab "' + name + '": ' + rowCount + ' baris dipadamkan.');
+  });
   CacheService.getScriptCache().removeAll([NAMES_CACHE_KEY].concat(OLD_NAMES_CACHE_KEYS));
   refreshBestDressResults();
   Logger.log('Siap. Senarai nama Best Dress dan tab "' + RESULTS_TAB_NAME + '" kini kosong.');
@@ -322,6 +328,10 @@ function clearResponseTab(form) {
     Logger.log('Tiada tab respons untuk "' + form.getTitle() + '".');
     return 0;
   }
+  return clearRowsBelowHeader(sheet);
+}
+
+function clearRowsBelowHeader(sheet) {
   var dataRows = sheet.getLastRow() - 1;
   if (dataRows < 1) return 0;
   // A sheet must keep one row below its frozen header, so add a blank one before deleting them all.

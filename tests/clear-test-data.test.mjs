@@ -1,5 +1,6 @@
 // Tests for clearAllTestData in scripts/sijil-records.gs: ends the test window, empties the three
-// forms and their response tabs (header kept), forgets sijil records and drops the cached names.
+// forms and their response tabs (header kept), empties the two log tabs, forgets sijil records
+// and drops the cached names.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -36,7 +37,9 @@ function loadCleanup() {
     fakeSheet("Kehadiran", "form-0", 4, 4),       // full sheet: needs a blank row first
     fakeSheet("Maklum Balas", "form-1", 5, 1000),
     fakeSheet("Undian", "form-2", 1, 1000),       // header only already
-    fakeSheet("Sijil Dihantar", null, 9, 1000),   // not a response tab: untouched
+    fakeSheet("Sijil Dihantar", null, 9, 1000),   // log tabs: emptied too (owner 2026-12-05)
+    fakeSheet("Tiada dalam Senarai", null, 3, 1000),
+    fakeSheet("Keputusan Best Dress", null, 6, 1000), // results tab: recounted, never cleared here
   ];
   const removedCacheKeys = [];
   let recounts = 0;
@@ -58,23 +61,24 @@ function loadCleanup() {
     },
     LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock: () => {} }) },
     CacheService: { getScriptCache: () => ({ removeAll: (keys) => removedCacheKeys.push(...keys) }) },
-    SpreadsheetApp: { openById: () => ({ getSheets: () => sheets }) },
+    SpreadsheetApp: { openById: () => ({ getSheets: () => sheets, getSheetByName: (name) => sheets.find((sheet) => sheet.name === name) ?? null }) },
     FormApp: { openByUrl: (url) => ({ getId: () => url.split("/")[5] }) },
     Logger: { log: () => {} },
     console: { warn: () => {} },
   };
   vm.createContext(context);
   SOURCES.forEach((source) => vm.runInContext(source, context));
+  context.committeeSpreadsheet = () => context.SpreadsheetApp.openById("committee-sheet");
   context.findFormNamed = (title) => formApi(forms.find((form) => form.title === title));
   context.refreshBestDressResults = () => { recounts += 1; };
   return { context, properties, forms, sheets, removedCacheKeys, recounts: () => recounts };
 }
 
-test("clearAllTestData empties the three forms and their tabs, keeping each header", () => {
+test("clearAllTestData empties the three forms, their tabs and the two log tabs, keeping each header", () => {
   const { context, forms, sheets } = loadCleanup();
   context.clearAllTestData();
   assert.deepEqual(forms.map((form) => form.answers), [0, 0, 0]);
-  assert.deepEqual(sheets.map((sheet) => sheet.rows), [1, 1, 1, 9]);
+  assert.deepEqual(sheets.map((sheet) => sheet.rows), [1, 1, 1, 1, 1, 6]);
   assert.deepEqual(sheets[0].deleted, [[2, 3]]);
   assert.deepEqual(sheets[2].deleted, [], "a header-only tab is left as it is");
 });
