@@ -515,3 +515,16 @@ Next session: the comment at `index.html:155` still says the tentatif is the AJK
 Memory added: `owner-asks-how-not-do-it.md` (owner rule, 3 Dec), `push-blocked-ssh-in-claude-shell.md`,
 `gate-exit-1-on-soft-warn.md` (`scripts/check-file-sizes.mjs` exits 1 on soft warns; only exit 2 / 🛑 HARD
 FAIL is a real breach, and CI accepts exit 1).
+
+## Resume note (2026-12-05, event day, /close)
+
+Nothing in flight. Shipped outside a phase, all live and checked:
+- "Bukan Ahli" added to "Klinik atau unit" (owner: partners of staff can be voted and get a sijil).
+  In `forms.js` `CLINICS`, `scripts/create-forms.gs` `CLINICS` and `docs/forms.md`. The live Google Form got
+  the choice from `addMissingClinics` (create-forms.gs, safe to rerun). The same entry id is kept, so no
+  `forms.js` id change. Tested end to end: a site submit landed in Kehadiran with "Bukan Ahli".
+  Order matters: add a choice to the Google Form BEFORE the site shows it (no-cors send drops unknown values).
+- `clearAllTestData` now also empties "Sijil Dihantar" and "Tiada dalam Senarai" (test updated). Ran it at
+  11.38 as azizakmal@moh.gov.my: every response tab empty, vote answers 0, results recounted.
+
+Next session: after the event, read the Kehadiran / Maklum Balas counts and the sijil send log for the owner.
