@@ -110,7 +110,8 @@ Tokens and reasons: `.claude/skills/design-system/SKILL.md`.
   Deploy with clasp (`clasp push --force`, then `clasp create-deployment --deploymentId ...`). Load test 2026-11-27: 30 searches at once all failed
   while each search reread the attendance form; the name list is now built per check-in.
 - Which Chrome (owner 2026-12-05): see the line above. If no connected Chrome is the xzizakmal97 profile
-  with the moh account in its account list, stop and ask the owner to open it.
+  with the moh account in its account list, open it yourself: launch Chrome with
+  `--profile-directory="Profile 1"`, then call `switch_browser`. The work account is `/u/1` there.
 
 ---
 
