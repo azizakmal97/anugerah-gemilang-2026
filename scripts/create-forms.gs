@@ -30,7 +30,8 @@ var CLINICS = [
   'KP Bidor',
   'KP Tanjung Malim',
   'OMFS HSR',
-  'Paeds Dental HSR'
+  'Paeds Dental HSR',
+  'Bukan Ahli' // partners of staff (owner 2026-12-05): they can still be voted and get a sijil
 ];
 
 var NAME_HELP = 'Eja nama anda dengan betul kerana nama ini akan dicetak pada sijil.';
@@ -247,6 +248,20 @@ function addAttendanceQuestions() {
     Logger.log('Soalan "' + ROLE_TITLE + '" ditambah selepas "Klinik atau unit".');
   }
   Logger.log('Pautan sunting borang kehadiran: ' + form.getEditUrl());
+}
+
+// One-off (owner 2026-12-05): adds the clinic choices missing from the live attendance form,
+// e.g. "Bukan Ahli" for staff partners. Keeps the existing choices and order. Safe to run twice.
+function addMissingClinics() {
+  var item = requireItem(findFormByTitle(ATTENDANCE_TITLE), 'Klinik atau unit').asListItem();
+  var current = item.getChoices().map(function (choice) { return choice.getValue(); });
+  var missing = CLINICS.filter(function (clinic) { return current.indexOf(clinic) === -1; });
+  if (!missing.length) {
+    Logger.log('Semua pilihan klinik sudah ada. Tiada apa diubah.');
+    return;
+  }
+  item.setChoiceValues(current.concat(missing));
+  Logger.log('Siap. Pilihan ditambah: ' + missing.join(', '));
 }
 
 // One-off (owner 2026-11-17): attendance no longer asks for email; the e-sijil is
